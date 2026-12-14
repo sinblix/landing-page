@@ -7,6 +7,7 @@ import { SiteNav } from "./components/home/SiteNav";
 import { Hero } from "./components/home/Hero";
 import { Marquee } from "./components/home/Marquee";
 import { Nosotros } from "./components/home/Nosotros";
+import { ChristmasSection } from "./components/home/ChristmasPromo";
 import { Servicios } from "./components/home/Servicios";
 import { PosSection } from "./components/home/PosSection";
 import { AriaSection } from "./components/home/AriaSection";
@@ -25,6 +26,7 @@ export default function Home() {
         <Nosotros />
         <Hero />
         <Marquee />
+        <ChristmasSection />
         <Servicios />
         <PosSection />
         <AriaSection />

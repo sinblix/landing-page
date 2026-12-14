@@ -4,6 +4,12 @@ import { useState } from "react";
 import { useTranslation } from "@/app/i18n/hooks";
 import { links } from "@/app/config/links";
 import { LanguageSelector } from "../LanguageSelector";
+import {
+  ChristmasHeaderLights,
+  ChristmasNavLink,
+  ChristmasTopbar,
+  useChristmasState,
+} from "./ChristmasPromo";
 
 // The logo, the section links and the main action. Below 768px the links fold behind a menu
 // button; the logo, ES/EN and the action stay in the bar. On the legal pages the links point back
@@ -11,6 +17,7 @@ import { LanguageSelector } from "../LanguageSelector";
 export function SiteNav({ onHome = true }: { onHome?: boolean }) {
   const t = useTranslation();
   const [open, setOpen] = useState(false);
+  const { active: xmasActive } = useChristmasState();
   const base = onHome ? "" : "/";
   const items = [
     { href: `${base}#nosotros`, label: t.nav.nosotros },
@@ -22,13 +29,19 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
   ];
 
   return (
-    <header className="site-head">
+    <header className={`site-head${xmasActive ? " site-head--xmas" : ""}`} data-menu-open={open}>
       <a className="skip" href="#main">
         {t.nav.skip}
       </a>
+      <ChristmasTopbar onHome={onHome} />
       <nav className="site-nav" aria-label={t.nav.label}>
         <a className="logo" href={onHome ? "#top" : "/"} aria-label={t.nav.home}>
           Sinblix<span>.</span>
+          {xmasActive && (
+            <small className="xmas-logo-flake" aria-hidden="true">
+              ❄️
+            </small>
+          )}
         </a>
         <div className="site-nav__links" id="site-menu" data-open={open}>
           {items.map((item) => (
@@ -36,6 +49,7 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
               {item.label}
             </a>
           ))}
+          <ChristmasNavLink base={base} onSelect={() => setOpen(false)} />
         </div>
         <div className="site-nav__actions">
           <LanguageSelector />
@@ -60,6 +74,7 @@ export function SiteNav({ onHome = true }: { onHome?: boolean }) {
           </button>
         </div>
       </nav>
+      {!open && <ChristmasHeaderLights />}
     </header>
   );
 }

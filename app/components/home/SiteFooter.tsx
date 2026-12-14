@@ -2,12 +2,14 @@
 
 import { useTranslation } from "@/app/i18n/hooks";
 import { links } from "@/app/config/links";
+import { ChristmasSnowCanvas } from "./ChristmasPromo";
 
 // One footer for every page: the name and city, WhatsApp, email, the legal links and Instagram, the year.
 export function SiteFooter() {
   const t = useTranslation();
   return (
-    <footer className="site-foot">
+    <footer className="site-foot site-foot--xmas-host">
+      <ChristmasSnowCanvas />
       <div className="site-foot__inner">
         <div className="site-foot__brand">
           <span className="logo">
